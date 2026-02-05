@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Try-On | Kombin AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Kombin AI</span>
+            </div>
+            <p class="tagline">AI Virtual Try-On</p>
+        </header>
+
+        <main class="split-layout">
+            <!-- LEFT PANEL - INPUTS -->
+            <div class="input-panel">
+                <h2>Create Your Look</h2>
+
+                <!-- User Photos Upload -->
+                <div class="upload-group">
+                    <label>Your Photos (Full Body)</label>
+                    <div class="photos-grid">
+                        <div class="photo-item">
+                            <span>Front View</span>
+                            <div class="mini-upload-box" id="front-upload-box">
+                                <input type="file" id="user-photo-front" accept="image/*" hidden>
+                                <div class="upload-content">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <img id="front-preview" class="preview-img" hidden>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <span>Side View</span>
+                            <div class="mini-upload-box" id="side-upload-box">
+                                <input type="file" id="user-photo-side" accept="image/*" hidden>
+                                <div class="upload-content">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <img id="side-preview" class="preview-img" hidden>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <span>Back View</span>
+                            <div class="mini-upload-box" id="back-upload-box">
+                                <input type="file" id="user-photo-back" accept="image/*" hidden>
+                                <div class="upload-content">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <img id="back-preview" class="preview-img" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clothing Uploads -->
+                <div class="clothing-section">
+                    <label>Clothing Items</label>
+                    <div class="clothing-grid">
+                        <div class="clothing-item">
+                            <span>Shirt</span>
+                            <div class="mini-upload-box" id="shirt-upload">
+                                <input type="file" id="shirt-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-shirt"></i>
+                                <img id="shirt-preview" hidden>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <span>Pants</span>
+                            <div class="mini-upload-box" id="pants-upload">
+                                <input type="file" id="pants-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-layer-group"></i>
+                                <img id="pants-preview" hidden>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <span>Shoes</span>
+                            <div class="mini-upload-box" id="shoes-upload">
+                                <input type="file" id="shoes-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-shoe-prints"></i>
+                                <img id="shoes-preview" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessories Upload -->
+                <div class="clothing-section">
+                    <label>Accessories (Optional) 👜</label>
+                    <div class="clothing-grid">
+                        <div class="clothing-item">
+                            <span>Bag</span>
+                            <div class="mini-upload-box" id="bag-upload">
+                                <input type="file" id="bag-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <img id="bag-preview" hidden>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <span>Watch</span>
+                            <div class="mini-upload-box" id="watch-upload">
+                                <input type="file" id="watch-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-clock"></i>
+                                <img id="watch-preview" hidden>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <span>Hat</span>
+                            <div class="mini-upload-box" id="hat-upload">
+                                <input type="file" id="hat-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-hat-cowboy"></i>
+                                <img id="hat-preview" hidden>
+                            </div>
+                        </div>
+                        <div class="clothing-item">
+                            <span>Sunglasses</span>
+                            <div class="mini-upload-box" id="sunglasses-upload">
+                                <input type="file" id="sunglasses-input" accept="image/*" hidden>
+                                <i class="fa-solid fa-glasses"></i>
+                                <img id="sunglasses-preview" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Look
+                </button>
+            </div>
+
+            <!-- RIGHT PANEL - RESULT -->
+            <div class="preview-panel">
+                <h3>Results</h3>
+                <div class="results-grid" id="results-grid">
+                    <div class="result-placeholder">
+                        <div class="placeholder-text">Your generated looks will appear here</div>
+                        <div class="loading-overlay" id="loading-overlay" hidden>
+                            <div class="spinner"></div>
+                            <span>Generating your looks...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
